@@ -22,9 +22,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         tokio::spawn(async move {
             if let Err(e) = http1::Builder::new()
                 .serve_connection(io, service_fn(hello))
-                .await {
-                    eprintln!("Erreur durant la connexion: {e}");
-                }
+                .await
+            {
+                eprintln!("Erreur durant la connexion: {e}");
+            }
         });
     }
 }

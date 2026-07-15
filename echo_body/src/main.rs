@@ -1,7 +1,7 @@
 use http_body_util::{BodyExt, Full};
 use hyper::body::{Bytes, Incoming};
-use hyper::server::conn::http1;
 use hyper::http::{Method, StatusCode};
+use hyper::server::conn::http1;
 use hyper::service::service_fn;
 use hyper::{Request, Response};
 use hyper_util::rt::TokioIo;
@@ -12,19 +12,15 @@ async fn handler(req: Request<Incoming>) -> Result<Response<Full<Bytes>>, hyper:
     let path = req.uri().path();
 
     let res = match (path, method) {
-        ("/", &Method::GET) => {
-            Response::new(Full::new(Bytes::from("A - OK")))
-        }
+        ("/", &Method::GET) => Response::new(Full::new(Bytes::from("A - OK"))),
 
-        ("/hello", &Method::GET) => {
-            Response::new(Full::new(Bytes::from("B - OK")))
-        }
+        ("/hello", &Method::GET) => Response::new(Full::new(Bytes::from("B - OK"))),
 
         ("/echo", &Method::POST) => {
             let body = req.into_body();
             let bytes = body.collect().await?.to_bytes();
             Response::new(Full::new(bytes))
-        },
+        }
 
         ("/", _) | ("/hello", _) | ("/echo", _) => {
             let mut response = Response::new(Full::new(Bytes::from("Method not allowed")));

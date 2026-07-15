@@ -18,7 +18,7 @@ async fn handler(req: Request<Incoming>) -> Result<Response<Full<Bytes>>, Infall
         "/hello" if method == &Method::GET => (StatusCode::OK, "B - OK"),
         "/" | "/hello" => (StatusCode::METHOD_NOT_ALLOWED, "Method Not Allowed"),
         _ => (StatusCode::NOT_FOUND, "Not Found"),
-};
+    };
 
     let mut response = Response::new(Full::new(Bytes::from(body)));
     *response.status_mut() = status;
