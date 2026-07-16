@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["boxbody","echo_body","hello-hyper", "routing_status"]
+members = ["boxbody","echo_body","hello-hyper", "http-client", "routing_status"]
 
 [workspace.dependencies]
 tokio = { version = "1", features = [
